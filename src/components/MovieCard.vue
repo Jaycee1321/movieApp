@@ -1,5 +1,5 @@
 <template>
-  <div class="movie-card" @click="$emit('details', movie._id)">
+  <div class="movie-card">
     <h3>{{ movie.title }}</h3>
 
     <!-- Star rating -->
@@ -12,6 +12,9 @@
     </div>
 
     <p>Rating: {{ (Number(movie.rating) || 0).toFixed(1) }}</p>
+
+    <!-- View Movie button -->
+    <button class="view-btn" @click="$emit('details', movie._id)">View Movie</button>
 
     <!-- Admin buttons -->
     <div v-if="isAdmin" class="card-actions">
@@ -40,10 +43,9 @@ const isAdmin = computed(() => store.user.isAdmin)
   border-radius: 12px;
   box-shadow: 0 6px 14px rgba(37,33,89,0.25);
   padding: 1.5rem;
-  cursor: pointer;
   text-align: center;
   transition: transform 0.2s;
-  min-height: 180px;
+  min-height: 200px;
   position: relative;
 }
 
@@ -85,6 +87,25 @@ const isAdmin = computed(() => store.user.isAdmin)
   color: #f5c518;
 }
 
+/* View Movie button */
+.view-btn {
+  background-color: #9282ec;
+  border: none;
+  color: #fbf7ff;
+  padding: 0.4rem 0.8rem;
+  border-radius: 5px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 0.6rem;
+  width: 100%;
+  transition: background-color 0.2s;
+}
+
+.view-btn:hover {
+  background-color: #252159;
+}
+
+/* Admin buttons */
 .card-actions {
   display: flex;
   justify-content: center;
